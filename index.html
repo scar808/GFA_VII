@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grand Failure Auto — Trailer 29/11</title>
+<meta name="description" content="Trailer coming 29/11.">
+<meta name="theme-color" content="#0a1a3c">
+<meta property="og:title" content="Grand Failure Auto — Trailer 29/11">
+<meta property="og:image" content="poster.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ CONFIG ============ */
+  :root{
+    --bg:#0a1a3c;
+    --fg:#ffffff;
+    --muted:#c3dcf2;
+    --gold-hi:#ffe58a;
+    --gold:#f5b81c;
+    --gold-lo:#b4760a;
+    --neon:#3db4ff;
+    --header-h:92px;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    background:var(--bg);
+    color:var(--fg);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100svh;
+    display:flex;flex-direction:column;
+  }
+
+  /* ============ SPLIT CITY BACKGROUND ============ */
+  #scene{
+    position:fixed;inset:0;width:100%;height:100%;z-index:-3;
+    opacity:0;animation:sceneIn 2.2s var(--ease) .1s forwards;
+  }
+  .shade{
+    position:fixed;inset:0;z-index:-2;pointer-events:none;
+    background:
+      radial-gradient(ellipse 42% 60% at 50% 46%, rgba(6,18,50,.5) 0%, rgba(6,18,50,.2) 65%, rgba(6,18,50,.05) 100%),
+      linear-gradient(to bottom, rgba(5,15,45,.55) 0%, rgba(5,15,45,0) 16%, rgba(5,15,45,0) 45%, rgba(5,15,45,.35) 78%, rgba(5,15,45,.8) 100%);
+  }
+  .grain{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* scene motion */
+  .drift-a{animation:drift 60s linear infinite alternate}
+  .drift-b{animation:drift 80s linear infinite alternate-reverse}
+  .shimmer{animation:shimmer 3.5s ease-in-out infinite}
+  .flicker{animation:flicker 4s steps(1) infinite}
+  .heli{animation:heli 38s linear infinite}
+
+  /* ============ TOP BAR ============ */
+  header{
+    height:var(--header-h);
+    padding:0 clamp(18px,4vw,44px);
+    padding-top:env(safe-area-inset-top);
+    display:flex;align-items:center;justify-content:space-between;
+    opacity:0;transform:translateY(-12px);
+    animation:fadeDown .9s var(--ease) .1s forwards;
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--fg)}
+  .logo{display:block;height:66px;width:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.6));transition:transform .4s var(--ease)}
+  .brand:hover .logo{transform:scale(1.04)}
+  .wordmark{font-weight:800;font-size:13px;letter-spacing:.32em;text-transform:uppercase}
+  .wordmark.fallback{display:none}
+  .brand.nologo .logo{display:none}
+  .brand.nologo .wordmark.fallback{display:inline}
+  .status{
+    display:flex;align-items:center;gap:10px;
+    font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:pulse 2s ease-in-out infinite}
+
+  /* ============ STAGE ============ */
+  main{
+    flex:1;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(14px,2.6vh,28px);
+    padding:6px 16px calc(clamp(20px,4vh,40px) + env(safe-area-inset-bottom));
+  }
+
+  .stage{perspective:1400px}
+  .frame{
+    --rx:0deg;--ry:0deg;--gx:50%;--gy:30%;
+    position:relative;
+    width:clamp(220px, min(90vw, calc((100svh - var(--header-h) - 300px) * .7467)), 600px);
+    aspect-ratio:896/1200;
+    border-radius:4px;
+    overflow:hidden;
+    background:#111;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,.1),
+      0 30px 60px -20px rgba(0,0,0,.9),
+      0 60px 120px -40px rgba(0,0,0,.85);
+    transform:rotateX(var(--rx)) rotateY(var(--ry));
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+    opacity:0;
+    animation:posterIn 1.4s var(--ease) .35s forwards;
+    will-change:transform;
+  }
+  .frame img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+  .frame::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.14), transparent 45%);
+    opacity:0;transition:opacity .4s ease;
+  }
+  .frame.tilting::after{opacity:1}
+  .frame.tilting{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 80px -20px rgba(0,0,0,.95),0 80px 140px -40px rgba(0,0,0,.85)}
+
+  .missing-note{
+    position:absolute;inset:0;display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;
+    border:1px dashed rgba(255,255,255,.2);border-radius:4px;color:var(--muted);
+    font-size:13px;letter-spacing:.04em;line-height:1.6;
+  }
+  .missing-note b{color:var(--fg);font-weight:700}
+  .frame.missing img{display:none}
+  .frame.missing .missing-note{display:flex}
+
+  /* ============ ANNOUNCEMENT ============ */
+  .announce{
+    font-family:Anton,"Bebas Neue","Oswald",Impact,"Arial Narrow Bold",sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size:clamp(2rem,5vw,4rem);
+    line-height:.95;
+    letter-spacing:.012em;
+    text-align:center;
+    display:flex;flex-wrap:wrap;justify-content:center;gap:0 .28em;
+    text-shadow:2px 2px 0 #0a1530,-2px 2px 0 #0a1530,2px -2px 0 #0a1530,-2px -2px 0 #0a1530,0 8px 26px rgba(5,15,45,.6);
+  }
+  .announce .line{display:inline-block;overflow:hidden;padding-bottom:.04em}
+  .announce .line > span{display:inline-block;transform:translateY(105%);animation:rise 1s var(--ease) forwards}
+  .announce .l1 > span{animation-delay:1.05s;color:var(--fg)}
+  .announce .l2 > span{
+    text-shadow:none;
+    filter:drop-shadow(2px 0 0 #0a1530) drop-shadow(-2px 0 0 #0a1530) drop-shadow(0 2px 0 #0a1530) drop-shadow(0 -2px 0 #0a1530);
+    background:linear-gradient(100deg,var(--gold-lo) 0%,var(--gold) 28%,var(--gold-hi) 45%,#fff8df 50%,var(--gold-hi) 55%,var(--gold) 72%,var(--gold-lo) 100%);
+    background-size:250% 100%;background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rise 1s var(--ease) 1.2s forwards, shine 2.2s ease-in-out 2.1s forwards;
+  }
+
+  /* ============ COUNTDOWN ============ */
+  .countdown{
+    display:flex;align-items:flex-start;justify-content:center;gap:clamp(6px,1.4vw,14px);
+    opacity:0;transform:translateY(14px);
+    animation:fadeUp 1s var(--ease) 1.5s forwards;
+  }
+  .unit{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-width:clamp(58px,8vw,84px);
+    padding:clamp(8px,1.2vh,12px) clamp(8px,1vw,12px) clamp(7px,1vh,10px);
+    background:linear-gradient(180deg,rgba(20,50,110,.6),rgba(8,22,60,.5));
+    border:1px solid rgba(190,225,255,.28);
+    border-radius:6px;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px -12px rgba(0,0,0,.8);
+  }
+  .num{
+    font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;
+    font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1;
+    font-variant-numeric:tabular-nums;letter-spacing:.02em;
+    color:var(--fg);
+  }
+  .unit.sec .num{color:var(--gold)}
+  .num.tick{animation:tick .45s var(--ease)}
+  .lbl{font-size:clamp(9px,.8vw,10px);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);padding-left:.3em}
+  .sep{
+    font-family:Anton,Impact,sans-serif;font-size:clamp(1.4rem,3vw,2.3rem);line-height:1;
+    color:rgba(255,255,255,.4);padding-top:clamp(10px,1.4vh,14px);
+  }
+  .countdown.done .unit,.countdown.done .sep{display:none}
+  .out-now{
+    display:none;
+    font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.06em;
+    font-size:clamp(1.2rem,2.4vw,1.8rem);
+    padding:10px 22px;border:1px solid var(--gold);border-radius:6px;color:var(--gold);
+    box-shadow:0 0 30px rgba(226,181,62,.25);
+  }
+  .countdown.done .out-now{display:block}
+
+  /* ============ TRAILER (LIVE STATE) ============ */
+  .watch{
+    display:none;align-items:center;gap:14px;cursor:pointer;border:0;
+    font-family:Anton,Impact,"Arial Narrow Bold",sans-serif;text-transform:uppercase;letter-spacing:.08em;
+    font-size:clamp(1.15rem,2.2vw,1.6rem);color:#0a1530;
+    padding:clamp(12px,1.6vh,16px) clamp(24px,3vw,36px) clamp(12px,1.6vh,16px) clamp(20px,2.6vw,28px);
+    border-radius:6px;position:relative;overflow:hidden;isolation:isolate;
+    background:linear-gradient(100deg,var(--gold-lo) 0%,var(--gold) 30%,var(--gold-hi) 50%,var(--gold) 70%,var(--gold-lo) 100%);
+    background-size:220% 100%;background-position:100% 0;
+    box-shadow:0 0 0 1px rgba(251,233,166,.5),0 0 40px rgba(226,181,62,.35),0 14px 40px -12px rgba(0,0,0,.9);
+    transition:background-position .7s var(--ease),transform .4s var(--ease),box-shadow .4s var(--ease);
+  }
+  .watch svg{width:.95em;height:.95em;fill:currentColor}
+  .watch:hover,.watch:focus-visible{background-position:0 0;transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 1px var(--gold-hi),0 0 60px rgba(226,181,62,.55),0 18px 44px -12px rgba(0,0,0,.9);outline:none}
+  .watch:active{transform:scale(.98)}
+  .countdown.done .watch{display:inline-flex;animation:glow 2.4s ease-in-out infinite}
+  .countdown.done .out-now{display:none}
+
+  .play{
+    position:absolute;left:50%;top:50%;width:clamp(64px,9vw,92px);aspect-ratio:1;margin:calc(clamp(64px,9vw,92px) / -2) 0 0 calc(clamp(64px,9vw,92px) / -2);
+    display:none;align-items:center;justify-content:center;cursor:pointer;
+    border:1.5px solid var(--gold-hi);border-radius:50%;color:var(--gold-hi);
+    background:rgba(7,7,7,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    transition:transform .4s var(--ease),background .4s ease,color .4s ease;z-index:2;
+  }
+  .play svg{width:34%;height:34%;fill:currentColor;margin-left:6%}
+  .play::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--gold);animation:ring 2.2s ease-out infinite}
+  .play:hover,.play:focus-visible{transform:scale(1.1);background:var(--gold);color:#0a1530;outline:none}
+  body.live .play{display:flex}
+  body.live .frame{cursor:pointer}
+  body.live .status .dot{background:#7fe0ff;box-shadow:0 0 12px #7fe0ff}
+  body.live .announce .l1 > span{animation-delay:.1s}
+  body.live .announce .l2 > span{animation:rise 1s var(--ease) .25s forwards, shine 2.2s ease-in-out 1s forwards}
+
+  /* ============ ZERO -> LIVE TRANSITION ============ */
+  .countdown.zero .num{color:var(--gold-hi);text-shadow:0 0 26px rgba(226,181,62,.85)}
+  .countdown.zero .unit{border-color:rgba(226,181,62,.6);animation:zeroOut .55s var(--ease) .4s forwards}
+  .countdown.zero .unit:nth-of-type(2){animation-delay:.5s}
+  .countdown.zero .unit:nth-of-type(3){animation-delay:.6s}
+  .countdown.zero .unit:nth-of-type(4){animation-delay:.7s}
+  .countdown.zero .sep{opacity:0;transition:opacity .35s ease .3s}
+  .announce.leaving .line > span{animation:textOut .55s cubic-bezier(.7,0,.84,0) forwards}
+  .announce.leaving .l2 > span{animation-delay:.08s}
+  .countdown.done .watch{animation:watchIn 1s var(--ease) both, glow 2.4s ease-in-out 1s infinite}
+  body.live .play{animation:playIn .9s var(--ease) .35s both}
+  body.live #statusText{animation:fadeIn .9s ease both}
+  .flash{
+    position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;mix-blend-mode:screen;
+    background:radial-gradient(circle at 50% 55%,rgba(251,233,166,.6),rgba(226,181,62,.2) 40%,transparent 72%);
+  }
+  .flash.go{animation:flash 1.5s ease-out}
+
+  /* ============ THEATER ============ */
+  .theater{
+    position:fixed;inset:0;z-index:50;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2vh,20px);
+    padding:calc(56px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(ellipse at 50% 46%,rgba(4,9,24,0) 0,rgba(4,9,24,.55) 55%,rgba(4,9,24,.96) 100%),
+      linear-gradient(105deg,rgba(90,169,230,.42) 0 48.7%,#050b1e 48.7% 49.3%,rgba(36,104,204,.55) 49.3% 100%),
+      #050b1e;
+    opacity:0;visibility:hidden;transition:opacity .6s var(--ease),visibility .6s;
+  }
+  .theater::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+  .theater.open{opacity:1;visibility:visible}
+
+  /* frame, brackets, glow and labels around the video */
+  .p-wrap{
+    position:relative;isolation:isolate;margin-bottom:34px;width:min(90vw,calc((100svh - 220px) * 16 / 9));
+    transform:translateY(24px) scale(.96);transition:transform .8s var(--ease);
+  }
+  .theater.open .p-wrap{transform:none}
+  .p-glow{
+    position:absolute;inset:-8% -5%;z-index:-1;pointer-events:none;filter:blur(64px);opacity:.5;
+    background:linear-gradient(100deg,#5ec3ff 0%,#bfe6fb 30%,#ffd75a 65%,#3d7be0 100%);
+    animation:glowPulse 6s ease-in-out infinite;
+  }
+  .p-wrap::before{
+    content:"";position:absolute;inset:-12px;border:1px solid rgba(226,181,62,.3);pointer-events:none;
+    opacity:0;transform:scale(1.03);transition:opacity .9s ease .25s,transform .9s var(--ease) .25s;
+  }
+  .theater.open .p-wrap::before{opacity:1;transform:none}
+  .br{
+    position:absolute;width:22px;height:22px;pointer-events:none;border:0 solid var(--gold-hi);
+    filter:drop-shadow(0 0 6px rgba(226,181,62,.7));
+    opacity:0;transition:opacity .6s ease .5s,transform .8s var(--ease) .5s;
+  }
+  .br.tl{top:-12px;left:-12px;border-width:2px 0 0 2px;transform:translate(14px,14px)}
+  .br.tr{top:-12px;right:-12px;border-width:2px 2px 0 0;transform:translate(-14px,14px)}
+  .br.bl{bottom:-12px;left:-12px;border-width:0 0 2px 2px;transform:translate(14px,-14px)}
+  .br.bb{bottom:-12px;right:-12px;border-width:0 2px 2px 0;transform:translate(-14px,-14px)}
+  .theater.open .br{opacity:1;transform:none}
+  .p-meta{
+    position:absolute;left:0;right:0;bottom:calc(100% + 24px);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    font:700 10px Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);white-space:nowrap;
+  }
+  .p-meta b{display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:pulse 1.6s ease-in-out infinite}
+  .p-meta em{font-style:normal;color:var(--gold)}
+  .p-ticks{
+    position:absolute;left:0;right:0;top:calc(100% + 20px);height:9px;opacity:.5;pointer-events:none;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 1px,transparent 1px 50px) 0 0/100% 100% no-repeat,
+      repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 10px) 0 100%/100% 45% no-repeat;
+  }
+  .p-side{
+    position:absolute;top:50%;writing-mode:vertical-rl;pointer-events:none;
+    font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.5em;font-size:11px;color:rgba(255,255,255,.28);white-space:nowrap;
+  }
+  .p-side.l{right:calc(100% + 34px);transform:translateY(-50%) rotate(180deg)}
+  .p-side.r{left:calc(100% + 34px);transform:translateY(-50%)}
+  .p-side em{font-style:normal;color:var(--gold);opacity:.8}
+  @media (max-width:1100px){.p-side{display:none}}
+  @media (max-width:600px){.p-meta{font-size:8px;letter-spacing:.2em}.p-meta span:last-child{display:none}.p-ticks{display:none}}
+  .player{
+    position:relative;width:100%;aspect-ratio:16/9;background:#000;
+    box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 120px -20px rgba(0,0,0,.95);
+  }
+  .player video,.player iframe{display:block;width:100%;height:100%;border:0;background:#000}
+  .player .nofile{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+    text-align:center;padding:24px;color:var(--muted);font-size:13px;letter-spacing:.04em;line-height:1.6;
+  }
+  .player .nofile b{color:var(--fg)}
+  .t-cap{
+    display:flex;align-items:center;gap:14px;
+    font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(.9rem,1.6vw,1.15rem);color:var(--fg);
+  }
+  .t-cap i{display:block;width:clamp(28px,6vw,64px);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .t-cap i:last-child{transform:scaleX(-1)}
+  .t-cap em{font-style:normal;color:var(--gold)}
+  .t-close{
+    position:absolute;top:calc(14px + env(safe-area-inset-top));right:clamp(14px,3vw,32px);
+    display:flex;align-items:center;gap:10px;cursor:pointer;
+    font:700 11px Inter,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
+    background:none;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 16px;
+    transition:color .3s ease,border-color .3s ease,background .3s ease;
+  }
+  .t-close:hover,.t-close:focus-visible{color:var(--fg);border-color:var(--gold);background:rgba(226,181,62,.08);outline:none}
+  body.locked{overflow:hidden}
+
+  /* ============ KEYFRAMES ============ */
+  @keyframes glow{0%,100%{box-shadow:0 0 0 1px rgba(251,233,166,.5),0 0 30px rgba(226,181,62,.25),0 14px 40px -12px rgba(0,0,0,.9)}50%{box-shadow:0 0 0 1px rgba(251,233,166,.7),0 0 60px rgba(226,181,62,.55),0 14px 40px -12px rgba(0,0,0,.9)}}
+  @keyframes zeroOut{to{opacity:0;transform:translateY(-14px) scale(.92);filter:blur(6px)}}
+  @keyframes textOut{to{transform:translateY(-110%)}}
+  @keyframes watchIn{from{opacity:0;transform:translateY(22px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes playIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes flash{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+  @keyframes glowPulse{0%,100%{opacity:.34;transform:scale(1)}50%{opacity:.6;transform:scale(1.03)}}
+  @keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+  @keyframes fadeDown{to{opacity:1;transform:none}}
+  @keyframes fadeUp{to{opacity:1;transform:none}}
+  @keyframes sceneIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+  @keyframes posterIn{
+    from{opacity:0;transform:translateY(36px) scale(.96);filter:blur(10px)}
+    to{opacity:1;transform:rotateX(var(--rx)) rotateY(var(--ry));filter:none}
+  }
+  @keyframes rise{to{transform:none}}
+  @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @keyframes tick{from{transform:translateY(-30%);opacity:0}to{transform:none;opacity:1}}
+  @keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+  @keyframes shimmer{0%,100%{opacity:.15}50%{opacity:.75}}
+  @keyframes flicker{0%,100%{opacity:1}37%{opacity:.25}39%{opacity:1}71%{opacity:.4}72%{opacity:1}}
+  @keyframes heli{from{transform:translate(1700px,0)}to{transform:translate(-200px,40px)}}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:600px){
+    :root{--header-h:68px}
+    .logo{height:48px}
+    .wordmark{font-size:11px;letter-spacing:.26em}
+    .status{font-size:10px;letter-spacing:.22em}
+    .frame{width:clamp(200px, min(86vw, calc((100svh - var(--header-h) - 250px) * .7467)), 520px)}
+    .unit{min-width:62px}
+    .sep{display:none}
+  }
+  @media (max-height:560px) and (orientation:landscape){
+    main{justify-content:flex-start;padding-top:16px}
+    .frame{width:min(60vw,320px)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+  <!-- Background: left = warm sunset city, right = neon dusk coast. Drawn by script below. -->
+  <svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <!-- LEFT: golden-hour sunset -->
+      <linearGradient id="skyL" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1f5fc0"/>
+        <stop offset=".38" stop-color="#4a9be6"/>
+        <stop offset=".66" stop-color="#8ccbf6"/>
+        <stop offset=".8" stop-color="#b7e3fb"/>
+        <stop offset=".86" stop-color="#eaf7ff"/>
+      </linearGradient>
+      <radialGradient id="sunL" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff3c4"/>
+        <stop offset=".45" stop-color="#ffd166"/>
+        <stop offset="1" stop-color="#f5b81c" stop-opacity="0"/>
+      </radialGradient>
+      <!-- RIGHT: neon dusk -->
+      <linearGradient id="skyR" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1448a0"/>
+        <stop offset=".36" stop-color="#2468cc"/>
+        <stop offset=".62" stop-color="#4a9be6"/>
+        <stop offset=".78" stop-color="#7cc4f6"/>
+        <stop offset=".86" stop-color="#a6dcfa"/>
+      </linearGradient>
+      <linearGradient id="sunR" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe28a"/>
+        <stop offset=".5" stop-color="#ffc233"/>
+        <stop offset="1" stop-color="#f5a400"/>
+      </linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1a4a9a"/>
+        <stop offset="1" stop-color="#04102e"/>
+      </linearGradient>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0b2350"/>
+        <stop offset="1" stop-color="#030a1c"/>
+      </linearGradient>
+      <mask id="sunStripes">
+        <rect x="0" y="0" width="1600" height="900" fill="#fff"/>
+        <g id="stripeHoles" fill="#000"></g>
+      </mask>
+      <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+      <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <clipPath id="clipL"><polygon points="0,0 870,0 730,900 0,900"/></clipPath>
+      <clipPath id="clipR"><polygon points="870,0 1600,0 1600,900 730,900"/></clipPath>
+    </defs>
+
+    <g clip-path="url(#clipL)">
+      <rect width="1600" height="770" fill="url(#skyL)"/>
+      <circle cx="330" cy="590" r="260" fill="url(#sunL)" filter="url(#blur30)" opacity=".9"/>
+      <circle cx="330" cy="590" r="85" fill="#ffe9a8"/>
+      <g id="cloudsL" class="drift-a"></g>
+      <g id="cityL"></g>
+      <path d="M0 770 L1600 770 L1600 900 L0 900Z" fill="url(#ground)"/>
+      <g id="roadL"></g>
+      <g id="palmsL"></g>
+    </g>
+
+    <g clip-path="url(#clipR)">
+      <rect width="1600" height="770" fill="url(#skyR)"/>
+      <circle cx="1220" cy="690" r="230" fill="#ffd24a" filter="url(#blur30)" opacity=".5"/>
+      <circle cx="1220" cy="690" r="135" fill="url(#sunR)" mask="url(#sunStripes)"/>
+      <g id="cloudsR" class="drift-b"></g>
+      <g class="heli"><g id="heli"></g></g>
+      <g id="cityR"></g>
+      <rect y="770" width="1600" height="130" fill="url(#sea)"/>
+      <g id="waterR"></g>
+      <g id="palmsR"></g>
+    </g>
+
+    <!-- comic-panel style divider -->
+    <line x1="870" y1="0" x2="730" y2="900" stroke="#07122e" stroke-width="12"/>
+    <line x1="870" y1="0" x2="730" y2="900" stroke="#fff" stroke-opacity=".12" stroke-width="1.5"/>
+  </svg>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="theater" id="theater" role="dialog" aria-modal="true" aria-label="Grand Failure Auto — official trailer" aria-hidden="true">
+    <button class="t-close" id="tClose" type="button" aria-label="Close trailer">Close <span aria-hidden="true">✕</span></button>
+    <div class="p-wrap">
+      <div class="p-glow" aria-hidden="true"></div>
+      <div class="p-meta" aria-hidden="true"><span><b></b>Official Trailer <em>01</em></span><span>29 · 11 · 2026</span></div>
+      <span class="p-side l" aria-hidden="true">Grand Failure Auto</span>
+      <span class="p-side r" aria-hidden="true">Coming <em>Soon</em> to everything</span>
+      <div class="player" id="player"></div>
+      <i class="br tl"></i><i class="br tr"></i><i class="br bl"></i><i class="br bb"></i>
+      <div class="p-ticks" aria-hidden="true"></div>
+    </div>
+    <div class="t-cap"><i></i><span>Grand Failure Auto <em>·</em> Official Trailer</span><i></i></div>
+  </div>
+
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="#" aria-label="Grand Failure Auto">
+      <img class="logo" src="image-removebg-preview (1).png" alt="Grand Failure Auto" onerror="this.closest('.brand').classList.add('nologo')">
+      <span class="wordmark fallback">Grand Failure Auto</span>
+    </a>
+    <div class="status"><span class="dot"></span><span id="statusText">Coming Soon</span></div>
+  </header>
+
+  <main>
+    <div class="stage">
+      <figure class="frame" id="frame">
+        <img id="poster" src="image.webp" alt="Grand Failure Auto — official poster" width="896" height="1200" decoding="async" fetchpriority="high">
+        <button class="play" id="playPoster" type="button" aria-label="Play trailer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg></button>
+        <figcaption class="missing-note">
+          <b>Poster not found</b>
+          Put your image next to this file<br>and name it <b>poster.png</b>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h1 class="announce" id="announce" aria-label="Trailer coming 29/11">
+      <span class="line l1"><span id="l1">Trailer coming</span></span>
+      <span class="line l2"><span id="l2">29/11</span></span>
+    </h1>
+
+    <div class="countdown" id="countdown" role="timer" aria-label="Countdown to trailer release">
+      <div class="unit"><span class="num" data-u="d">00</span><span class="lbl">Days</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="num" data-u="h">00</span><span class="lbl">Hrs</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="num" data-u="m">00</span><span class="lbl">Min</span></div>
+      <span class="sep">:</span>
+      <div class="unit sec"><span class="num" data-u="s">00</span><span class="lbl">Sec</span></div>
+      <div class="out-now">Trailer out now</div>
+      <button class="watch" id="watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Watch the trailer</button>
+    </div>
+  </main>
+
+<script>
+/* ================= COUNTDOWN =================
+   Target: 29/11/2026 at 00:00:01, Tunisia / Paris time (UTC+1).
+   Change the date here if needed. */
+let TARGET = new Date('2026-11-29T00:00:01+01:00').getTime();
+
+/* ================= TRAILER CONFIG =================
+   Option A: put your video next to this file and name it trailer.mp4
+   Option B: paste a YouTube video ID below (it wins over the file).
+   Preview the unlocked state any time by opening index.html#live, */
+const TRAILER = { youtube: 'rvMf3Wsb9Cg', file: 'trailer.mp4' };
+
+/* ================= TRAILER THEATER ================= */
+(() => {
+  const $ = id => document.getElementById(id);
+  const theater = $('theater'), player = $('player'), closeBtn = $('tClose');
+  let lastFocus = null, live = false;
+
+  const open = () => {
+    if (!live) return;
+    lastFocus = document.activeElement;
+    if (TRAILER.youtube) {
+      player.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${TRAILER.youtube}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Grand Failure Auto — official trailer" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    } else {
+      player.innerHTML = `<video src="${TRAILER.file}" poster="image.webp" controls autoplay playsinline preload="auto"></video>`;
+      player.firstChild.addEventListener('error', () => {
+        player.innerHTML = '<div class="nofile"><span><b>Trailer not found</b><br>Put your video next to this file<br>and name it <b>trailer.mp4</b>, or set a YouTube ID in TRAILER.</span></div>';
+      }, { once: true });
+    }
+    theater.classList.add('open'); theater.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('locked');
+    closeBtn.focus({ preventScroll: true });
+  };
+  const close = () => {
+    theater.classList.remove('open'); theater.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('locked');
+    setTimeout(() => { if (!theater.classList.contains('open')) player.innerHTML = ''; }, 650);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+
+  $('watch').addEventListener('click', open);
+  $('playPoster').addEventListener('click', e => { e.stopPropagation(); open(); });
+  $('frame').addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  theater.addEventListener('click', e => { if (e.target === theater) close(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && theater.classList.contains('open')) close(); });
+
+  // fired by the countdown when it reaches zero
+  document.addEventListener('trailer:live', e => {
+    if (live) return;
+    live = true;
+    const animated = e.detail && e.detail.animated;
+    const swap = () => {
+      document.body.classList.add('live');
+      $('countdown').classList.add('done');       // also makes #live preview show the button
+      $('statusText').textContent = 'Out Now';
+      $('l1').textContent = 'Trailer';
+      $('l2').textContent = 'Out now';
+      document.title = 'Grand Failure Auto — Trailer Out Now';
+      const h = $('announce');
+      h.classList.remove('leaving');
+      h.setAttribute('aria-label', 'Trailer out now');
+      h.replaceWith(h.cloneNode(true));          // restart the rise-in
+      if (animated) { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+    };
+    if (animated) { $('announce').classList.add('leaving'); setTimeout(swap, 650); }
+    else swap();
+  });
+  if (/live/.test(location.hash)) document.dispatchEvent(new Event('trailer:live'));
+})();
+
+(() => {
+  const box = document.getElementById('countdown');
+  const els = {}; box.querySelectorAll('.num').forEach(n => els[n.dataset.u] = n);
+  const pad = n => String(n).padStart(2, '0');
+  let timer;
+  const set = (k, v) => {
+    if (els[k].textContent !== v) {
+      els[k].textContent = v;
+      els[k].classList.remove('tick'); void els[k].offsetWidth; els[k].classList.add('tick');
+    }
+  };
+  let first = true;
+  const update = () => {
+    let diff = Math.max(0, Math.floor((TARGET - Date.now()) / 1000));
+    if (diff === 0) {
+      clearInterval(timer);
+      if (first) { box.classList.add('done'); document.dispatchEvent(new CustomEvent('trailer:live', { detail: { animated: false } })); return; }
+      // live zero: flash 00s in gold, fade the boxes out one by one, then reveal the trailer
+      for (const k in els) set(k, '00');
+      box.style.minHeight = box.offsetHeight + 'px'; box.style.alignItems = 'center';
+      box.classList.add('zero');
+      setTimeout(() => {
+        box.classList.add('done');
+        document.dispatchEvent(new CustomEvent('trailer:live', { detail: { animated: true } }));
+      }, 1300);
+      return;
+    }
+    first = false;
+    const d = Math.floor(diff / 86400); diff %= 86400;
+    const h = Math.floor(diff / 3600);  diff %= 3600;
+    const m = Math.floor(diff / 60);
+    const s = diff % 60;
+    set('d', pad(d)); set('h', pad(h)); set('m', pad(m)); set('s', pad(s));
+  };
+  update();
+  timer = setInterval(update, 1000);
+})();
+
+/* ================= SCENE BUILDER ================= */
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = id => document.getElementById(id);
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  // seeded random so the skyline is identical on every visit
+  let seed = 7;
+  const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const HORIZON = 770;
+
+  /* --- skylines --- */
+  function skyline(group, x0, x1, center, opts) {
+    // back layer (hazy)
+    let x = x0;
+    while (x < x1) {
+      const w = 26 + rnd() * 50;
+      const dist = Math.abs(x - center) / 500;
+      const h = (60 + rnd() * 140) * Math.max(.35, 1.3 - dist);
+      el('rect', { x, y: HORIZON - h, width: w + 1, height: h, fill: opts.back }, group);
+      x += w;
+    }
+    // front layer with windows
+    x = x0;
+    while (x < x1) {
+      const w = 34 + rnd() * 70;
+      const dist = Math.abs(x + w / 2 - center) / 420;
+      const tall = Math.max(.25, 1.25 - dist);
+      const h = (50 + rnd() * 220) * tall + (rnd() < .12 ? 120 * tall : 0);
+      const y = HORIZON - h;
+      el('rect', { x, y, width: w + 1, height: h, fill: opts.front }, group);
+      if (rnd() < .25 && h > 160) { // antenna
+        el('rect', { x: x + w / 2 - 1.5, y: y - 40, width: 3, height: 40, fill: opts.front }, group);
+        el('circle', { cx: x + w / 2, cy: y - 42, r: 2.5, fill: opts.beacon, class: 'flicker' }, group);
+      }
+      // windows
+      const cols = Math.floor((w - 8) / 9), rows = Math.floor((h - 12) / 12);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (rnd() > opts.lit) continue;
+        const color = opts.windows[Math.floor(rnd() * opts.windows.length)];
+        el('rect', {
+          x: x + 6 + c * 9, y: y + 8 + r * 12, width: 4, height: 6, fill: color,
+          opacity: (.35 + rnd() * .55).toFixed(2),
+          ...(opts.flicker && rnd() < .05 ? { class: 'flicker' } : {})
+        }, group);
+      }
+      x += w + (rnd() < .2 ? 8 : 0);
+    }
+  }
+  skyline($('cityL'), 0, 900, 430, {
+    back: '#4f86c4', front: '#123564', beacon: '#ffd24a',
+    windows: ['#ffe58a', '#ffd24a', '#fff6cc'], lit: .12, flicker: false
+  });
+  skyline($('cityR'), 700, 1600, 1260, {
+    back: '#1d4a96', front: '#071a45', beacon: '#ffd24a',
+    windows: ['#ffd24a', '#39d0ff', '#8fd0ff', '#ffffff'], lit: .16, flicker: true
+  });
+
+  /* --- clouds (thin streaks) --- */
+  function clouds(group, x0, x1, colors) {
+    for (let i = 0; i < 9; i++) {
+      const cx = x0 + rnd() * (x1 - x0), cy = 280 + rnd() * 360;
+      el('ellipse', { cx, cy, rx: 80 + rnd() * 220, ry: 4 + rnd() * 9,
+        fill: colors[i % colors.length], opacity: (.25 + rnd() * .35).toFixed(2) }, group);
+    }
+  }
+  clouds($('cloudsL'), -100, 950, ['#ffffff', '#dff2ff', '#9fd0f5']);
+  clouds($('cloudsR'), 700, 1700, ['#bfe6fb', '#6fb6f2', '#ffffff']);
+
+  /* --- left: road with perspective --- */
+  const road = $('roadL');
+  el('polygon', { points: '380,770 470,770 640,900 120,900', fill: '#0a1f4a' }, road);
+  for (let i = 0; i < 5; i++) {
+    const t0 = i / 5, t1 = t0 + .09;
+    const y0 = 770 + 130 * t0 * t0, y1 = 770 + 130 * t1 * t1;
+    const w0 = 1 + 6 * t0, w1 = 1 + 6 * t1;
+    el('polygon', { points: `${425 - w0},${y0} ${425 + w0},${y0} ${425 + w1 * 1.3},${y1} ${425 - w1 * 1.3},${y1}`, fill: '#ffe58a', opacity: .55 }, road);
+  }
+
+  /* --- right: neon sun stripes + water reflections --- */
+  const holes = $('stripeHoles');
+  for (let i = 0; i < 7; i++) {
+    const y = 690 + i * 18, hgt = 2 + i * 1.6;
+    el('rect', { x: 1050, y, width: 340, height: hgt }, holes);
+  }
+  const water = $('waterR');
+  for (let i = 0; i < 16; i++) {
+    const y = 778 + i * 7 + rnd() * 3;
+    const w = 40 + rnd() * (160 - i * 6);
+    const x = 1220 - w / 2 + (rnd() - .5) * 60;
+    el('rect', { x, y, width: w, height: 2, fill: i % 3 ? '#8fd0ff' : '#ffe58a',
+      class: 'shimmer', style: `animation-delay:${(rnd() * 3).toFixed(2)}s` }, water);
+  }
+  for (let i = 0; i < 10; i++) { // neon city reflections
+    const x = 760 + rnd() * 820, y = 780 + rnd() * 100;
+    el('rect', { x, y, width: 10 + rnd() * 50, height: 1.5, fill: rnd() < .5 ? '#39d0ff' : '#ffd24a',
+      class: 'shimmer', style: `animation-delay:${(rnd() * 3).toFixed(2)}s` }, water);
+  }
+
+  /* --- palm silhouettes --- */
+  function palm(group, x, baseY, h, lean, s, color) {
+    const topX = x + lean, topY = baseY - h;
+    const cx = x + lean * .2, cy = baseY - h * .55;
+    // tapered trunk
+    const w0 = 9 * s, w1 = 4 * s;
+    el('path', { d: `M${x - w0} ${baseY} Q${cx - w0 * .7} ${cy} ${topX - w1} ${topY} L${topX + w1} ${topY} Q${cx + w0 * .7} ${cy} ${x + w0} ${baseY}Z`, fill: color }, group);
+    // fronds
+    const angles = [-170, -145, -120, -95, -70, -40, -12, 10, 165, 190];
+    angles.forEach(a => {
+      const r = a * Math.PI / 180, L = (90 + rnd() * 40) * s;
+      const ex = topX + Math.cos(r) * L, ey = topY + Math.sin(r) * L * .55 + L * .55;
+      const mx = topX + Math.cos(r) * L * .5, my = topY + Math.sin(r) * L * .5 - L * .18;
+      const nx = -(ey - topY), ny = ex - topX, nl = Math.hypot(nx, ny) || 1;
+      const k = 9 * s;
+      el('path', { d: `M${topX} ${topY} Q${mx + nx / nl * k} ${my + ny / nl * k} ${ex} ${ey} Q${mx - nx / nl * k * .4} ${my - ny / nl * k * .4} ${topX} ${topY}Z`, fill: color }, group);
+    });
+    el('circle', { cx: topX, cy: topY + 3 * s, r: 7 * s, fill: color }, group);
+  }
+  const pl = $('palmsL'), pr = $('palmsR');
+  palm(pl, 70, 900, 430, 40, 1.25, '#061633');
+  palm(pl, 190, 900, 330, -25, 1, '#081c3d');
+  palm(pl, 640, 900, 250, 20, .8, '#0a2248');
+  palm(pr, 1530, 900, 440, -45, 1.25, '#041029');
+  palm(pr, 1400, 900, 320, 30, 1, '#061636');
+  palm(pr, 930, 900, 230, -15, .75, '#08204a');
+
+  /* --- tiny helicopter silhouette over the neon side --- */
+  const heli = $('heli');
+  el('ellipse', { cx: 0, cy: 260, rx: 14, ry: 6, fill: '#051030' }, heli);
+  el('rect', { x: 10, y: 258, width: 26, height: 2.5, fill: '#051030' }, heli);
+  el('rect', { x: -22, y: 250, width: 44, height: 1.5, fill: '#051030' }, heli);
+  el('rect', { x: -1, y: 251, width: 2, height: 4, fill: '#051030' }, heli);
+  el('circle', { cx: -6, cy: 266, r: 1.8, fill: '#ffd24a', class: 'flicker' }, heli);
+})();
+
+/* ================= POSTER ================= */
+(() => {
+  const frame = document.getElementById('frame');
+  const img = document.getElementById('poster');
+  const markMissing = () => frame.classList.add('missing');
+  img.addEventListener('error', markMissing);
+  if (img.complete && img.naturalWidth === 0) markMissing();
+
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if (!fine || still) return;
+
+  const MAX = 5;
+  let raf = null;
+  frame.addEventListener('pointermove', e => {
+    const r = frame.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      frame.classList.add('tilting');
+      frame.style.setProperty('--ry', ((x - .5) * 2 * MAX).toFixed(2) + 'deg');
+      frame.style.setProperty('--rx', ((.5 - y) * 2 * MAX).toFixed(2) + 'deg');
+      frame.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      frame.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+  });
+  frame.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(raf);
+    frame.classList.remove('tilting');
+    frame.style.setProperty('--rx', '0deg');
+    frame.style.setProperty('--ry', '0deg');
+  });
+  frame.addEventListener('animationend', () => { frame.style.animation = 'none'; frame.style.opacity = 1; }, { once: true });
+})();
+</script>
+</body>
+</html>
